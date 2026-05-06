@@ -88,6 +88,8 @@ message LoginRequest {
   string my_platform = 13;
   bytes hwid = 14;
   string avatar = 17;
+  string cyberdesk_token = 18;
+  string cyberdesk_selected_organization_id = 19;
 }
 
 message Terminal {
