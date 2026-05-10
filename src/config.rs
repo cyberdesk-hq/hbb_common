@@ -1168,7 +1168,13 @@ impl Config {
             &DEFAULT_SETTINGS,
             k,
         )
-        .unwrap_or_default()
+        .unwrap_or_else(|| {
+            if k == keys::OPTION_ALLOW_REMOTE_CONFIG_MODIFICATION {
+                "Y".to_owned()
+            } else {
+                String::new()
+            }
+        })
     }
 
     pub fn get_bool_option(k: &str) -> bool {
